@@ -1,0 +1,93 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="710" viewBox="0 0 1380 710" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="p-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F172A"/></marker>
+    <marker id="p-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker>
+    <marker id="p-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B45309"/></marker>
+  </defs>
+  <rect width="1380" height="710" fill="#FFFFFF"/>
+
+  <!-- Top: Standalone LLM Honeypot -->
+  <text x="64" y="52" font-size="20" font-weight="700" fill="#92400E">传统独立 LLM 蜜罐（如 Galah / Beelzebub）</text>
+
+  <rect x="64" y="88" width="200" height="96" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="164" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">攻击流量</text>
+  <text x="164" y="156" text-anchor="middle" font-size="14.5" fill="#475569">并发扫描探测</text>
+
+  <line x1="264" y1="136" x2="322" y2="136" stroke="#0F172A" stroke-width="2.2" marker-end="url(#p-dark)"/>
+
+  <rect x="332" y="88" width="290" height="96" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="477" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">独立蜜罐节点</text>
+  <text x="477" y="156" text-anchor="middle" font-size="14.5" fill="#78350F">脱离真实业务流量路径</text>
+
+  <line x1="622" y1="136" x2="680" y2="136" stroke="#B45309" stroke-width="2.2" marker-end="url(#p-amber)"/>
+
+  <rect x="690" y="88" width="320" height="96" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="850" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">线上实时调用 LLM 响应</text>
+  <text x="850" y="156" text-anchor="middle" font-size="14.5" fill="#78350F">逐请求生成 · 延迟高、算力开销大</text>
+
+  <!-- Self loop on LLM -->
+  <path d="M 924 88 L 924 64 L 776 64 L 776 78" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#p-amber)"/>
+  <text x="850" y="54" text-anchor="middle" font-size="13.5" font-weight="600" fill="#92400E">每发一次探测就消耗一次推理算力</text>
+
+  <text x="1044" y="124" font-size="15.5" fill="#475569">① 无法保护真实业务暴露面</text>
+  <text x="1044" y="156" font-size="15.5" fill="#475569">② 防御方易被拖入算力消耗战</text>
+
+  <!-- Divider -->
+  <line x1="64" y1="224" x2="1316" y2="224" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="8 6"/>
+
+  <!-- Bottom: Pre-Deception Defense -->
+  <text x="64" y="268" font-size="20" font-weight="700" fill="#115E59">前置欺骗防御（保护真实业务 + 离线构造剧本 + 线上无需 LLM 推理）</text>
+
+  <!-- Offline generation box -->
+  <rect x="276" y="294" width="540" height="72" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="546" y="324" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115E59">离线阶段：AI 分析真实业务路由 → 构造并定期刷新欺骗剧本</text>
+  <text x="546" y="350" text-anchor="middle" font-size="13.5" fill="#475569">大模型只在离线生成策略，线上请求链路完全不调用模型</text>
+
+  <line x1="484" y1="366" x2="484" y2="416" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p-teal)"/>
+  <text x="500" y="398" font-size="13.5" font-weight="600" fill="#115E59">校验后热加载</text>
+
+  <!-- Entry traffic -->
+  <rect x="64" y="458" width="186" height="106" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="157" y="502" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">入口全部流量</text>
+  <text x="157" y="532" text-anchor="middle" font-size="14" fill="#475569">正常用户 + AI 攻击</text>
+
+  <line x1="250" y1="511" x2="306" y2="511" stroke="#0F172A" stroke-width="2.2" marker-end="url(#p-dark)"/>
+
+  <!-- Transparent Proxy -->
+  <rect x="316" y="426" width="336" height="170" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.4"/>
+  <text x="484" y="476" text-anchor="middle" font-size="19.5" font-weight="700" fill="#115E59">前置透明反向代理</text>
+  <text x="484" y="512" text-anchor="middle" font-size="15" fill="#334155">亚毫秒级确定性匹配执行</text>
+  <text x="484" y="544" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F766E">线上无需 LLM 推理开销</text>
+
+  <!-- Path 1: Normal -> Real Upstream -->
+  <line x1="652" y1="468" x2="774" y2="468" stroke="#0F766E" stroke-width="2.4" marker-end="url(#p-teal)"/>
+  <text x="713" y="456" text-anchor="middle" font-size="14" font-weight="600" fill="#115E59">正常请求透传</text>
+
+  <rect x="784" y="424" width="248" height="88" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="908" y="460" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">真实上游业务</text>
+  <text x="908" y="488" text-anchor="middle" font-size="13.5" fill="#475569">零侵入 · 回程静默注入诱饵</text>
+
+  <text x="1052" y="458" font-size="14" fill="#334155">人类无感正常使用</text>
+  <text x="1052" y="484" font-size="14" fill="#475569">Agent 解析进隐蔽线索</text>
+
+  <!-- Path 2: Decoy -> Fake Endpoint -> Agent Profile Card -->
+  <line x1="652" y1="564" x2="774" y2="564" stroke="#B45309" stroke-width="2.4" marker-end="url(#p-amber)"/>
+  <text x="713" y="586" text-anchor="middle" font-size="14" font-weight="600" fill="#92400E">触发模拟端点</text>
+
+  <rect x="784" y="528" width="248" height="88" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="908" y="562" text-anchor="middle" font-size="17" font-weight="700" fill="#92400E">模拟端点承接</text>
+  <text x="908" y="590" text-anchor="middle" font-size="13.5" fill="#78350F">不触达上游 · 消耗攻击预算</text>
+
+  <line x1="1032" y1="572" x2="1064" y2="572" stroke="#0F766E" stroke-width="2" marker-end="url(#p-teal)"/>
+
+  <!-- Attack Agent Profile Card -->
+  <rect x="1072" y="514" width="244" height="118" rx="12" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="1086" y="524" width="118" height="24" rx="5" fill="#0F766E"/>
+  <text x="1145" y="541" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">攻击 Agent 画像</text>
+  <text x="1086" y="570" font-size="13" fill="#1E293B">• 疑似框架：Cairn / ARTEX</text>
+  <text x="1086" y="593" font-size="13" fill="#1E293B">• 推理模型与工具链特征</text>
+  <text x="1086" y="616" font-size="13" fill="#1E293B">• 关联真实接口会话时间线</text>
+
+  <!-- Footer -->
+  <text x="64" y="676" font-size="15" font-weight="600" fill="#334155">把策略生成留在离线阶段，把确定性执行留在在线代理：既护住真实业务、反转成本曲线，又能秒级输出攻击 Agent 画像。</text>
+</svg>

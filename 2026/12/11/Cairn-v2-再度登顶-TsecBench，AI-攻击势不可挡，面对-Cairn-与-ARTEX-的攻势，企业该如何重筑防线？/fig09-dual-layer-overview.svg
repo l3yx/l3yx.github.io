@@ -1,0 +1,120 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="740" viewBox="0 0 1380 740" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="g-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker>
+    <marker id="g-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B45309"/></marker>
+    <marker id="g-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B91C1C"/></marker>
+    <marker id="g-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1380" height="740" fill="#FFFFFF"/>
+
+  <text x="52" y="46" font-size="22" font-weight="700" fill="#0F172A">双层防御协同全貌：正常流量与 AI 攻击流量的分流与处置拓扑</text>
+  <line x1="870" y1="39" x2="906" y2="39" stroke="#0F766E" stroke-width="3" marker-end="url(#g-teal)"/>
+  <text x="916" y="44" font-size="13.5" font-weight="600" fill="#115E59">正常业务流量</text>
+  <line x1="1032" y1="39" x2="1068" y2="39" stroke="#B45309" stroke-width="3" marker-end="url(#g-amber)"/>
+  <text x="1078" y="44" font-size="13.5" font-weight="600" fill="#92400E">AI 攻击流量</text>
+  <line x1="1184" y1="39" x2="1220" y2="39" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g-slate)"/>
+  <text x="1230" y="44" font-size="13.5" font-weight="600" fill="#475569">离线/异步策略</text>
+
+  <!-- Top Offline / Async AI Plane -->
+  <rect x="296" y="76" width="388" height="62" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="490" y="102" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">离线 AI 策略生成：分析路由并定期刷新剧本</text>
+  <text x="490" y="124" text-anchor="middle" font-size="12.5" fill="#475569">仅离线运行 · 不进入线上请求链路</text>
+  <line x1="490" y1="138" x2="490" y2="178" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#g-slate)"/>
+
+  <rect x="738" y="76" width="388" height="62" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="932" y="102" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">异步 AI 攻防闭环：主动探测 → 生成规则 → 影子校验</text>
+  <text x="932" y="124" text-anchor="middle" font-size="12.5" fill="#475569">确认正常流量 0 误拦截后热加载生效</text>
+  <line x1="932" y1="138" x2="932" y2="178" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#g-slate)"/>
+
+  <!-- Left Sources -->
+  <rect x="44" y="218" width="186" height="96" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="137" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#115E59">正常用户</text>
+  <text x="137" y="286" text-anchor="middle" font-size="13.5" fill="#334155">常规浏览与 API 调用</text>
+
+  <rect x="44" y="380" width="186" height="122" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+  <text x="137" y="420" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">AI 攻击 Agent</text>
+  <text x="137" y="448" text-anchor="middle" font-size="14" fill="#78350F">Cairn / ARTEX 等</text>
+  <text x="137" y="476" text-anchor="middle" font-size="13.5" fill="#78350F">并发探测 · 变种利用</text>
+
+  <!-- Layer 1 -->
+  <rect x="296" y="186" width="388" height="432" rx="16" fill="#F8FAFC" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="490" y="218" text-anchor="middle" font-size="18.5" font-weight="700" fill="#115E59">第一层：前置欺骗防御</text>
+  <text x="490" y="241" text-anchor="middle" font-size="13" fill="#475569">业务入口透明反向代理 · 线上无需 LLM 推理</text>
+
+  <rect x="322" y="258" width="336" height="62" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="490" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">透明透传 &amp; 响应回程静默埋饵</text>
+  <text x="490" y="306" text-anchor="middle" font-size="12.5" fill="#475569">正常用户无感透传 · 仅机器/Agent 解析隐蔽线索</text>
+
+  <rect x="322" y="358" width="154" height="68" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+  <text x="399" y="388" text-anchor="middle" font-size="14.5" font-weight="700" fill="#92400E">请求路径分流</text>
+  <text x="399" y="410" text-anchor="middle" font-size="12.5" fill="#78350F">亚毫秒确定性匹配</text>
+
+  <rect x="322" y="468" width="158" height="126" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="401" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#92400E">模拟端点诱捕</text>
+  <text x="401" y="524" text-anchor="middle" font-size="12.5" fill="#78350F">返回预设响应</text>
+  <text x="401" y="546" text-anchor="middle" font-size="12.5" fill="#78350F">不触达真实业务</text>
+  <text x="401" y="572" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">消耗 Token 与时间</text>
+
+  <rect x="504" y="468" width="154" height="126" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="581" y="498" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">攻击 Agent 画像</text>
+  <text x="581" y="524" text-anchor="middle" font-size="12.5" fill="#334155">• 秒级高置信告警</text>
+  <text x="581" y="548" text-anchor="middle" font-size="12.5" fill="#334155">• 框架/模型特征</text>
+  <text x="581" y="572" text-anchor="middle" font-size="12.5" fill="#334155">• 关联会话时间线</text>
+
+  <line x1="399" y1="426" x2="399" y2="460" stroke="#B45309" stroke-width="2.2" marker-end="url(#g-amber)"/>
+  <text x="448" y="450" font-size="12" font-weight="600" fill="#92400E">触发诱饵</text>
+  <line x1="480" y1="531" x2="496" y2="531" stroke="#0F766E" stroke-width="2" marker-end="url(#g-teal)"/>
+
+  <path d="M 322 558 L 137 558 L 137 510" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#g-amber)"/>
+  <rect x="150" y="542" width="136" height="24" fill="#FFFFFF"/>
+  <text x="218" y="559" text-anchor="middle" font-size="12.5" font-weight="600" fill="#92400E">持续诱导进入假分支</text>
+
+  <!-- Layer 2 -->
+  <rect x="738" y="186" width="388" height="432" rx="16" fill="#F8FAFC" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="932" y="218" text-anchor="middle" font-size="18.5" font-weight="700" fill="#115E59">第二层：主动自适应防御</text>
+  <text x="932" y="241" text-anchor="middle" font-size="13" fill="#475569">业务紧贴拦截面 · 精准虚拟补丁确定性执行</text>
+
+  <rect x="764" y="258" width="336" height="62" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="932" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#115E59">正常业务流量直接放行</text>
+  <text x="932" y="306" text-anchor="middle" font-size="12.5" fill="#334155">经影子模式全量回放校验 · 正常业务 0 误拦截</text>
+
+  <rect x="764" y="358" width="336" height="78" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="932" y="390" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">精准虚拟补丁拦截引擎</text>
+  <text x="932" y="416" text-anchor="middle" font-size="13" fill="#475569">针对真实暴露漏洞匹配 · 线上无需 LLM 推理</text>
+
+  <rect x="764" y="484" width="336" height="110" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+  <text x="932" y="518" text-anchor="middle" font-size="16.5" font-weight="700" fill="#991B1B">命中漏洞规则 → 403 精准阻断</text>
+  <text x="932" y="546" text-anchor="middle" font-size="13.5" fill="#7F1D1D">拦住不踩饵、直奔真实漏洞的利用载荷</text>
+  <text x="932" y="572" text-anchor="middle" font-size="13" fill="#7F1D1D">为研发代码修复守住关键窗口期</text>
+
+  <line x1="932" y1="436" x2="932" y2="476" stroke="#B91C1C" stroke-width="2.4" marker-end="url(#g-red)"/>
+  <text x="984" y="462" font-size="12.5" font-weight="700" fill="#B91C1C">精准拦截</text>
+
+  <!-- Cross-layer synergy: Layer 2 detected attack -> optional redirect back to Layer 1 Decoy Trap! -->
+  <path d="M 830 594 L 830 644 L 401 644 L 401 602" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#g-amber)"/>
+  <rect x="492" y="630" width="246" height="26" fill="#FFFFFF"/>
+  <text x="615" y="648" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">或引流至前置欺骗层持续消耗与画像</text>
+
+  <!-- Right Real Business -->
+  <rect x="1178" y="218" width="156" height="224" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+  <text x="1256" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">真实业务</text>
+  <text x="1256" y="330" text-anchor="middle" font-size="14.5" fill="#334155">核心服务与</text>
+  <text x="1256" y="354" text-anchor="middle" font-size="14.5" fill="#334155">边缘接口</text>
+  <rect x="1198" y="380" width="116" height="34" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="1256" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">0 误拦截</text>
+
+  <!-- Main cross-layer flow arrows -->
+  <line x1="230" y1="289" x2="314" y2="289" stroke="#0F766E" stroke-width="2.8" marker-end="url(#g-teal)"/>
+  <line x1="658" y1="289" x2="756" y2="289" stroke="#0F766E" stroke-width="2.8" marker-end="url(#g-teal)"/>
+  <line x1="1100" y1="289" x2="1170" y2="289" stroke="#0F766E" stroke-width="2.8" marker-end="url(#g-teal)"/>
+
+  <path d="M 230 420 L 266 420 L 266 392 L 314 392" fill="none" stroke="#B45309" stroke-width="2.8" marker-end="url(#g-amber)"/>
+
+  <!-- Clean unobstructed arrow + label above the line (no covering rect!) -->
+  <line x1="476" y1="392" x2="756" y2="392" stroke="#B45309" stroke-width="2.8" marker-end="url(#g-amber)"/>
+  <text x="580" y="382" text-anchor="middle" font-size="12.5" font-weight="600" fill="#92400E">直奔真实漏洞的攻击</text>
+
+  <!-- Footer -->
+  <line x1="44" y1="680" x2="1334" y2="680" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="44" y="714" font-size="15.5" font-weight="600" fill="#334155">正常流量全程无感直达业务；AI 攻击在入口被第一层诱捕消耗并画像，直奔漏洞的载荷则在第二层被精准阻断或引流诱捕。</text>
+</svg>

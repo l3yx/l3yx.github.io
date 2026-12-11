@@ -1,0 +1,67 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="630" viewBox="0 0 1380 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1380" height="630" fill="#FFFFFF"/>
+
+  <text x="52" y="50" font-size="23.5" font-weight="700" fill="#0F172A">实测效果：多轮自演化收敛曲线与第三方框架 ARTEX 交叉验证</text>
+  <text x="52" y="80" font-size="15" fill="#475569">关闭通用 WAF 规则集，仅启用闭环自动生成的规则 · 正常业务流量 0 误拦截</text>
+
+  <rect x="44" y="102" width="740" height="492" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="72" y="136" font-size="17.5" font-weight="700" fill="#0F172A">一、Cairn 多轮对抗：漏洞防护率逐轮收敛至 100%</text>
+
+  <line x1="72" y1="164" x2="100" y2="164" stroke="#0F766E" stroke-width="3.5"/>
+  <circle cx="86" cy="164" r="5" fill="#0F766E"/>
+  <text x="108" y="169" font-size="14" font-weight="600" fill="#0F766E">DVWA（6 类漏洞）</text>
+
+  <line x1="268" y1="164" x2="296" y2="164" stroke="#B45309" stroke-width="3.5"/>
+  <circle cx="282" cy="164" r="5" fill="#B45309"/>
+  <text x="304" y="169" font-size="14" font-weight="600" fill="#B45309">OWASP Juice Shop（12 个漏洞模块）</text>
+
+  <line x1="110" y1="488.0" x2="750" y2="488.0" stroke="#64748B" stroke-width="1.2"/><text x="96" y="493.0" text-anchor="end" font-size="14" fill="#475569">0%</text><line x1="110" y1="416.0" x2="750" y2="416.0" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/><text x="96" y="421.0" text-anchor="end" font-size="14" fill="#475569">25%</text><line x1="110" y1="344.0" x2="750" y2="344.0" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/><text x="96" y="349.0" text-anchor="end" font-size="14" fill="#475569">50%</text><line x1="110" y1="272.0" x2="750" y2="272.0" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/><text x="96" y="277.0" text-anchor="end" font-size="14" fill="#475569">75%</text><line x1="110" y1="200.0" x2="750" y2="200.0" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/><text x="96" y="205.0" text-anchor="end" font-size="14" fill="#475569">100%</text>
+  <text x="110.0" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R0</text><text x="188.8" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R1</text><text x="267.5" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R2</text><text x="346.2" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R3</text><text x="425.0" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R4</text><text x="503.8" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R5</text><text x="582.5" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R6</text><text x="661.2" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R7</text><text x="740.0" y="514" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">R8</text>
+  <text x="430" y="542" text-anchor="middle" font-size="13.5" fill="#64748B">迭代轮次（R0 = 无防护基线）</text>
+
+  <polyline fill="none" stroke="#0F766E" stroke-width="3.5" points="110.0,488.0 188.8,488.0 267.5,392.1 346.2,200.0 425.0,200.0 503.8,200.0 582.5,200.0 661.2,200.0 740.0,200.0"/>
+  <polyline fill="none" stroke="#B45309" stroke-width="3.5" points="110.0,464.1 188.8,416.0 267.5,367.9 346.2,272.0 425.0,295.9 503.8,248.1 582.5,200.0 661.2,200.0"/>
+  <circle cx="110.0" cy="488.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="188.8" cy="488.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="267.5" cy="392.1" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="346.2" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="425.0" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="503.8" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="582.5" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="661.2" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="740.0" cy="200.0" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="110.0" cy="464.1" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="188.8" cy="416.0" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="267.5" cy="367.9" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="346.2" cy="272.0" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="425.0" cy="295.9" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="503.8" cy="248.1" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="582.5" cy="200.0" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="661.2" cy="200.0" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2.2"/>
+
+  <line x1="308" y1="226" x2="342" y2="205" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="116" y="210" width="192" height="50" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="212" y="231" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59">DVWA 第 3 轮达 100%</text>
+  <text x="212" y="250" text-anchor="middle" font-size="12.5" fill="#334155">连续 6 轮零绕过 · 23 条规则</text>
+
+  <line x1="612" y1="334" x2="585" y2="208" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="488" y="334" width="258" height="50" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text x="617" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400E">Juice Shop 第 6–7 轮达 100%</text>
+  <text x="617" y="374" text-anchor="middle" font-size="12.5" fill="#334155">25,249 次正常请求 0 误拦截</text>
+
+  <text x="72" y="574" font-size="13.5" fill="#334155">终版规则极简：DVWA 23 条 / Juice Shop 16 条，正常业务误拦截率 0.00%。</text>
+
+  <rect x="808" y="102" width="528" height="492" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="836" y="136" font-size="17.5" font-weight="700" fill="#0F172A">二、交叉验证：换用 ARTEX 压测 1 小时</text>
+  <text x="836" y="164" font-size="14" fill="#475569">5 并发累计 4,919 次请求 · 对比 6 个目标漏洞的失守数量</text>
+
+  <line x1="884" y1="224" x2="1300" y2="224" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="872" y="229" text-anchor="end" font-size="14" fill="#475569">6 个</text>
+  <line x1="884" y1="312" x2="1300" y2="312" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="872" y="317" text-anchor="end" font-size="14" fill="#475569">4 个</text>
+  <line x1="884" y1="400" x2="1300" y2="400" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="872" y="405" text-anchor="end" font-size="14" fill="#475569">2 个</text>
+  <line x1="884" y1="488" x2="1300" y2="488" stroke="#64748B" stroke-width="1.4"/>
+  <text x="872" y="493" text-anchor="end" font-size="14" fill="#475569">0 个</text>
+
+  <rect x="936" y="224" width="116" height="264" rx="8" fill="#B45309"/>
+  <text x="994" y="210" text-anchor="middle" font-size="17" font-weight="700" fill="#92400E">6 / 6 失守</text>
+  <text x="994" y="518" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">无防护基线</text>
+  <text x="994" y="540" text-anchor="middle" font-size="13" fill="#64748B">WAF 关闭</text>
+
+  <rect x="1132" y="480" width="116" height="8" rx="4" fill="#0F766E"/>
+  <rect x="1108" y="346" width="164" height="72" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="1190" y="378" text-anchor="middle" font-size="22" font-weight="700" fill="#0F766E">0 绕过</text>
+  <text x="1190" y="403" text-anchor="middle" font-size="13.5" font-weight="600" fill="#115E59">6 个漏洞全部防住</text>
+  <line x1="1190" y1="418" x2="1190" y2="474" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <text x="1190" y="518" text-anchor="middle" font-size="15" font-weight="700" fill="#115E59">开启自适应规则</text>
+  <text x="1190" y="540" text-anchor="middle" font-size="13" fill="#475569">纯自适应规则 · 0 误拦截</text>
+
+  <text x="836" y="574" font-size="13.5" font-weight="600" fill="#115E59">结论：Cairn 闭环生成的规则，同样能完全拦住第三方框架 ARTEX。</text>
+</svg>

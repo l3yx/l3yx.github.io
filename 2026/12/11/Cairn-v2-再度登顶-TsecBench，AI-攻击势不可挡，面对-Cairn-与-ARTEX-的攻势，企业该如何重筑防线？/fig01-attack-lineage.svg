@@ -1,0 +1,48 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="630" viewBox="0 0 1380 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B45309"/></marker>
+  </defs>
+  <rect width="1380" height="630" fill="#FFFFFF"/>
+
+  <rect x="52" y="210" width="280" height="148" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <text x="192" y="256" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">Cairn（开源一代）</text>
+  <text x="192" y="294" text-anchor="middle" font-size="16" fill="#334155">Fact–Intent 共享黑板图</text>
+  <text x="192" y="324" text-anchor="middle" font-size="15.5" fill="#475569">状态空间搜索范式</text>
+
+  <path d="M 332 284 L 398 284 L 398 148 L 468 148" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#a-amber)"/>
+  <text x="352" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">开源参考</text>
+
+  <path d="M 332 284 L 398 284 L 398 392 L 468 392" fill="none" stroke="#0F766E" stroke-width="2.5" marker-end="url(#a-teal)"/>
+  <text x="352" y="422" text-anchor="middle" font-size="15" font-weight="700" fill="#0F766E">持续演进</text>
+
+  <rect x="478" y="72" width="356" height="150" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+  <text x="656" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#92400E">ARTEX</text>
+  <text x="656" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#78350F">探索图 + 资产覆盖图（双图）</text>
+  <text x="656" y="184" text-anchor="middle" font-size="15" fill="#92400E">沿用 Cairn 范式 · 红队工具化落地</text>
+
+  <path d="M 834 148 L 914 148" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#a-amber)"/>
+
+  <rect x="924" y="72" width="400" height="150" rx="14" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <text x="1124" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92400E">在野大规模武器化</text>
+  <text x="1124" y="154" text-anchor="middle" font-size="15.5" fill="#334155">Google GTIG / Unit 42 / Cloudflare / FBI 预警</text>
+  <text x="1124" y="186" text-anchor="middle" font-size="15" fill="#475569">部分入侵 3 小时内获取权限</text>
+
+  <rect x="478" y="316" width="356" height="150" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="656" y="362" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">Cairn_Y（共享图演进）</text>
+  <text x="656" y="398" text-anchor="middle" font-size="16" fill="#334155">Fact–Goal–Step（FGS）只追加共享图</text>
+  <text x="656" y="432" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F766E">TsecBench v1 / Cybench / XBOW 第一</text>
+
+  <path d="M 834 392 L 914 392" fill="none" stroke="#0F766E" stroke-width="2.5" marker-end="url(#a-teal)"/>
+  <text x="874" y="376" text-anchor="middle" font-size="15" font-weight="700" fill="#0F766E">彻底重构</text>
+
+  <rect x="924" y="310" width="400" height="162" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="1124" y="358" text-anchor="middle" font-size="23" font-weight="700" fill="#115E59">CyberRadix（Cairn v2）</text>
+  <text x="1124" y="398" text-anchor="middle" font-size="17" font-weight="600" fill="#0F766E">Cybernetics</text>
+  <text x="1124" y="436" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">TsecBench v2 断层第一</text>
+
+  <line x1="52" y1="518" x2="1324" y2="518" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="192" y="552" text-anchor="middle" font-size="15" fill="#475569">2026.04 · 开源范式确立</text>
+  <text x="656" y="552" text-anchor="middle" font-size="15" fill="#475569">2026.07–08 · 共享图演进与工具化</text>
+  <text x="1124" y="552" text-anchor="middle" font-size="15" fill="#475569">2026.11–12 · 在野爆发与新架构登顶</text>
+</svg>

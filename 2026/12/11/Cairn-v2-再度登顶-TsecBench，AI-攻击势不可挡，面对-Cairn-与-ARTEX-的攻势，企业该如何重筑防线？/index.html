@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha256-5eIC48iZUHmSlSUz9XtjRyK2mzQkHScZY1WdMaoz74E=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"l3yx.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.21.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;40jX3mumbDkc8Tn01RMmkg  继 Cairn（ https:&#x2F;&#x2F;github.com&#x2F;oritera&#x2F;Cairn ）在 4 月拿下腾讯第二届 AI 渗透挑战赛唯一全解，Cairn_Y 在 8 月以绝对高分拿下 TsecBench v1、Cybench、XBOW Validation Benchmarks 等多个榜单第一">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cairn v2 再度登顶 TsecBench，AI 攻击势不可挡，面对 Cairn 与 ARTEX 的攻势，企业该如何重筑防线？">
+<meta property="og:url" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/index.html">
+<meta property="og:site_name" content="l3yx&#39;s blog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;40jX3mumbDkc8Tn01RMmkg  继 Cairn（ https:&#x2F;&#x2F;github.com&#x2F;oritera&#x2F;Cairn ）在 4 月拿下腾讯第二届 AI 渗透挑战赛唯一全解，Cairn_Y 在 8 月以绝对高分拿下 TsecBench v1、Cybench、XBOW Validation Benchmarks 等多个榜单第一">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/tsecbench-v2-leaderboard.png">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig00-fgs-architecture.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig01-attack-lineage.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig04-cyberradix-architecture.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig09-dual-layer-overview.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig06-honeypot-vs-predeception.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig07-targeted-adaptive-loop.svg">
+<meta property="og:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig08-eval-results.svg">
+<meta property="article:published_time" content="2026-12-11T14:06:08.000Z">
+<meta property="article:modified_time" content="2026-12-11T14:06:08.000Z">
+<meta property="article:author" content="淚笑">
+<meta property="article:tag" content="Web安全">
+<meta property="article:tag" content="AI for Security">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/tsecbench-v2-leaderboard.png">
+
+
+<link rel="canonical" href="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/","path":"2026/12/11/Cairn-v2-再度登顶-TsecBench，AI-攻击势不可挡，面对-Cairn-与-ARTEX-的攻势，企业该如何重筑防线？/","title":"Cairn v2 再度登顶 TsecBench，AI 攻击势不可挡，面对 Cairn 与 ARTEX 的攻势，企业该如何重筑防线？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Cairn v2 再度登顶 TsecBench，AI 攻击势不可挡，面对 Cairn 与 ARTEX 的攻势，企业该如何重筑防线？ | l3yx's blog</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">l3yx's blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E-Cairn%E3%80%81ARTEX-%E5%88%B0-CyberRadix%EF%BC%9AHarness-%E6%9E%B6%E6%9E%84%E6%BC%94%E8%BF%9B"><span class="nav-number">1.</span> <span class="nav-text">从 Cairn、ARTEX 到 CyberRadix：Harness 架构演进</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E-AI-%E6%94%BB%E5%87%BB%E7%9A%84%E7%89%B9%E5%BE%81%EF%BC%8C%E5%8F%8D%E6%8E%A8%E9%98%B2%E5%BE%A1%E6%80%9D%E8%B7%AF"><span class="nav-number">2.</span> <span class="nav-text">从 AI 攻击的特征，反推防御思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%82%E9%98%B2%E7%BA%BF%EF%BC%9A%E5%89%8D%E7%BD%AE%E6%AC%BA%E9%AA%97%E9%98%B2%E5%BE%A1"><span class="nav-number">3.</span> <span class="nav-text">第一层防线：前置欺骗防御</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%82%E9%98%B2%E7%BA%BF%EF%BC%9A%E4%B8%BB%E5%8A%A8%E8%87%AA%E9%80%82%E5%BA%94%E9%98%B2%E5%BE%A1"><span class="nav-number">4.</span> <span class="nav-text">第二层防线：主动自适应防御</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%90%8E"><span class="nav-number">5.</span> <span class="nav-text">最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="淚笑"
+      src="/resources/avatar.jpg">
+  <p class="site-author-name" itemprop="name">淚笑</p>
+  <div class="site-description" itemprop="description">学的越多，懂的越少</div>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/l3yx" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;l3yx" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:1729888211@qq.com" title="E-Mail → mailto:1729888211@qq.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/le1xia0" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;le1xia0" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://l3yx.github.io/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/resources/avatar.jpg">
+      <meta itemprop="name" content="淚笑">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="l3yx's blog">
+      <meta itemprop="description" content="学的越多，懂的越少">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Cairn v2 再度登顶 TsecBench，AI 攻击势不可挡，面对 Cairn 与 ARTEX 的攻势，企业该如何重筑防线？ | l3yx's blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Cairn v2 再度登顶 TsecBench，AI 攻击势不可挡，面对 Cairn 与 ARTEX 的攻势，企业该如何重筑防线？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-11 22:06:08" itemprop="dateCreated datePublished" datetime="2026-12-11T22:06:08+08:00">2026-12-11</time>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>19 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/40jX3mumbDkc8Tn01RMmkg">https://mp.weixin.qq.com/s/40jX3mumbDkc8Tn01RMmkg</a></p>
+</blockquote>
+<p>继 Cairn（ <a target="_blank" rel="noopener" href="https://github.com/oritera/Cairn">https://github.com/oritera/Cairn</a> ）在 4 月拿下腾讯第二届 AI 渗透挑战赛唯一全解，Cairn_Y 在 8 月以绝对高分拿下 TsecBench v1、Cybench、XBOW Validation Benchmarks 等多个榜单第一之后。Cairn v2（又名 CyberRadix）在 11 月挑战 TsecBench v2（腾讯 10 月的第三届 AI 渗透挑战赛题目，目前仍是闭源黑箱状态，评测和正式比赛难度等同），再次以 95.86 分断层强势登顶（ <a target="_blank" rel="noopener" href="https://tsecbench.zc.tencent.com/">https://tsecbench.zc.tencent.com/</a> ），已经远超腾讯第三届 AI 渗透挑战赛线上冠军分数 80.18。</p>
+<span id="more"></span>
+
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/tsecbench-v2-leaderboard.png" class="">
+
+<p>在真实网络环境中，Cairn 与 ARTEX 等开源 AI 渗透框架也已进入大规模实战。据 Google GTIG、Unit 42、Cloudflare 与 FBI 在 10 月底至 11 月中旬陆续发布的监测与预警：攻击者已直接利用 Cairn 和 ARTEX 针对全球金融、半导体、国防等多个行业发起自动化攻击；其中，自 10 月以来全网 AI 渗透工具的日均请求量暴增 30 倍，衍生框架扩散至 50 多个家族，AI 发起的入侵从初始探测到获取权限的时间已被压缩至 3 小时以内。</p>
+<p>面对 AI 自动化攻击在速度与规模上的同步跃升，本文除了分析相应的 Harness 架构演进外，也将重点更多放在梳理当前业界的主流防御路线，以及提出一套全新的由<strong>前置欺骗防御</strong>与<strong>主动自适应防御</strong>构成的双层防御体系上。</p>
+<h2 id="从-Cairn、ARTEX-到-CyberRadix：Harness-架构演进"><a href="#从-Cairn、ARTEX-到-CyberRadix：Harness-架构演进" class="headerlink" title="从 Cairn、ARTEX 到 CyberRadix：Harness 架构演进"></a>从 Cairn、ARTEX 到 CyberRadix：Harness 架构演进</h2><p>最初的 <strong>Cairn</strong> 将渗透测试从僵化的固定流水线重构为目标明确的状态空间搜索，用显式的 <strong>Fact–Intent 共享黑板图（DAG）</strong> 组织探索，开源后成为行业广泛参考的范式。后来爆火并在野引发大规模攻击的 <strong>ARTEX</strong> 正是沿着这一范式做的红队工具化落地。与此同时，我在开源一代后迭代出 <strong>Cairn_Y</strong>，将共享图收敛为只追加的 <strong>FGS 图（Fact–Goal–Step）</strong> 结构。目前业界仍在陆续诞生大量 <strong>Cairn-Like</strong> 渗透测试框架。</p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig00-fgs-architecture.svg" class="">
+
+<p>但是在长链路复杂环境的业务实战中，我也逐渐发现 <strong>Cairn-Like</strong> 共享图搜索架构的三处深层架构问题：</p>
+<ol>
+<li><strong>长任务下黑板共享图的认知负担持续膨胀</strong></li>
+</ol>
+<p>随着探索推进，共享图节点不断堆积，后续执行单元在每轮决策前都要重新读入并理解庞大的共享状态。即便引入局部视野裁剪，也会随之带来视野选取与维护的新开销——探索成本之外，叠加了越来越重的「理解状态」的成本。</p>
+<ol start="2">
+<li><strong>「Fact 真的是事实吗？」——摘要压缩导致的上下文失真</strong></li>
+</ol>
+<p>比如一次 HTTP 请求返回了 <code>403 Forbidden</code>，原始事实其实是「当前测试身份在当前请求条件下访问被拒绝，其他身份尚未验证」。但一旦它被压缩转述为共享图里的一条 Fact——「该接口无法访问」，后续 Worker 就可能直接把从未尝试过的其他身份与路径彻底排除掉。</p>
+<ol start="3">
+<li><strong>达成型搜索与覆盖型探索的底层冲突（路径可达 vs. 完备覆盖）</strong></li>
+</ol>
+<p>Cairn 天生为「拿到 Flag &#x2F; 拿下权限」这类达成型目标设计，而在面对「对整个站点做全面测试覆盖与全量漏洞挖掘」这类覆盖型任务时，底层逻辑是冲突的。</p>
+<ul>
+<li><p>从搜索算法与形式化逻辑看，这是存在量词（∃）与全称量词（∀）的区别：原始 Cairn（及 FGS 图）本质上是目标导向的可达性搜索，类似于启发式图搜索（Best-First &#x2F; A*）求解存在性问题——只要在状态空间中找到至少一条从初始态抵达目标态的可行路径，停机条件即被满足。它的启发式偏好天然是强利用、激进剪枝：一旦某条路径出现高收益信号，算力迅速收敛过去，跳过其他未测分支反而是提速优势。但全站安全测试与漏洞挖掘属于覆盖型探索，对应全称量词（∀）与边界完备性：目标不是「找到一个洞就结束」，而是对暴露面集合中的每一个业务模块、接口、身份角色与参数维度都给出明确验证结论，把未知探索前沿系统性压缩到零。</p>
+</li>
+<li><p>从控制论与状态估计看，这是「终端控制」与「未知环境主动建图（Active SLAM）」的区别：达成型任务只需把系统轨迹驱动进目标集即可收工；覆盖型任务则必须同时维护两类截然不同的状态估计——一类是「已经做过的推理与尝试轨迹」，另一类是「目标系统的完整资产&#x2F;功能拓扑地图，以及图上哪些区域已经测试、哪些仍是盲区」。单薄的 Fact–Intent 图只记录走过的路径，缺乏显式表达「未覆盖盲区集合」的状态数据结构，导致规划器既无法算清当前覆盖率，也缺乏严谨的完备停机判据。</p>
+</li>
+</ul>
+<p>而 ARTEX 引入「探索图 + 资产覆盖图」双图，本质上正是在 Cairn 的基础之上尝试用独立数据结构修补这一缺陷。但只要引擎的终止逻辑仍绑死在单一中心 Planner 的「目标已达成」的主观判定上、未对探索前沿做约束，这个问题就无法根治。</p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig01-attack-lineage.svg" class="">
+
+<p><strong>CyberRadix</strong>（Cairn v2），是我设计的下一代 AI 渗透测试架构，旨在彻底解决以上根本缺陷，之所以把它重新命名为 CyberRadix，是因为它已经不是共享图框架的局部修补，而是一次从 Agent 运行时本质出发的彻底重构，命名也直接对应它的核心设计来源：<strong>Cybernetics（控制论）</strong> 与 <strong>Radix（根基&#x2F;底层）</strong>——意为从底层运行时重构控制闭环。（另外提一句其实我们在 4 月的腾讯第二届比赛中已经尝试过引入控制论：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ebtZwdySLTKmv4oDfQuwGQ%EF%BC%89">https://mp.weixin.qq.com/s/ebtZwdySLTKmv4oDfQuwGQ）</a></p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig04-cyberradix-architecture.svg" class="">
+
+<p>在同模型（DeepSeek Flash）同题目对照测试中，CyberRadix 相比 Cairn_Y 的平均完成耗时下降 27.8%，平均总 Token 消耗下降 49.0%。这也是为什么在 TsecBench v2 榜单上，CyberRadix 拿到 95.86 分的总 Token 消耗（20.74 亿）反而比第二名少了 41%、比第三名少了 65%。</p>
+<p>但目前 AI 带来的攻防对抗严重失衡，所以在业界的防御还未跟上之前，我不会公开 CyberRadix 的实现细节。</p>
+<h2 id="从-AI-攻击的特征，反推防御思路"><a href="#从-AI-攻击的特征，反推防御思路" class="headerlink" title="从 AI 攻击的特征，反推防御思路"></a>从 AI 攻击的特征，反推防御思路</h2><p>无论 Cairn、ARTEX 还是 CyberRadix，从攻击侧的架构规律总结，AI 渗透 Agent 在真实网络中都呈现出三个非常一致的工程特征：</p>
+<ol>
+<li><p><strong>高度依赖环境反馈</strong>：下一步动作强依赖上一步收到的 HTTP 响应、DOM 结构、报错信息或接口字段；</p>
+</li>
+<li><p><strong>对时间与 Token 预算敏感</strong>：每一次无效分支探索与长上下文回溯，都在实打实地消耗推理成本与时间窗口；</p>
+</li>
+<li><p><strong>静态指纹易变，但行为模式稳定</strong>：正如微软在 ARTEX 分析中所指出的，源 IP 和 User-Agent 可随意更换，但其并发试探、机器速度的阶段跃迁、高频多态变种等行为模式很难伪装——只是传统静态规则和人工应急根本追不上这个速度。</p>
+</li>
+</ol>
+<p>说到底，<strong>AI 时代的攻防对抗，本质上就是成本与速度的不对称对抗。</strong></p>
+<p>传统安全一直深陷「防御者困境」：攻击者只需找对一个薄弱点，防御者却要守住整个攻击面；而 AI Agent 将攻击的边际成本压至极低，把试探速度拉升至机器级，把这种不对称彻底放大了。因此，做好防御的本质从来不是幻想筑起一道零漏洞的高墙，而是<strong>用自动化响应拉平速度差，同时把攻击者的时间与算力成本抬高到无利可图，让攻击变得不再划算。</strong></p>
+<p>顺着上面三个特征反推，防御的切入点其实非常明确：</p>
+<ol>
+<li><p>既然它高度依赖环境反馈，防御方就可以<strong>主动构造虚假响应</strong>，污染它的上下文、干扰推理链条，从被动响应转向主动诱导；</p>
+</li>
+<li><p>既然它对时间和 Token 敏感，防御就不必只盯着即时拦截，而是可以<strong>用陷阱把它拖进高成本的无效循环</strong>，持续消耗它的算力与时间预算；</p>
+</li>
+<li><p>既然它的行为模式改不了，就<strong>别再执着 IP、UA 这些易变指纹</strong>，而是直接捕捉稳定的行为特征，以机器速度动态生成针对性拦截策略，跟上攻击的演化节奏。</p>
+</li>
+</ol>
+<p>攻击 Agent 最依赖的机制，恰恰就是防御方反制它的突破口。围绕这三条思路，防御架构自然落到了两道互补的防线上：</p>
+<ul>
+<li><p>一道是<strong>前置的欺骗防御</strong>，专门利用它「依赖反馈」和「推理成本敏感」的特征，通过主动诱导与高成本陷阱，把攻击者的时间与算力开销拉高到投入产出失衡；</p>
+</li>
+<li><p>另一道是<strong>主动自适应防御</strong>，专门针对它改不了的「行为模式」，以机器速度完成动态识别、靶向拦截与策略自演化，真正拉平攻防速度差。</p>
+</li>
+</ul>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig09-dual-layer-overview.svg" class="">
+
+<h2 id="第一层防线：前置欺骗防御"><a href="#第一层防线：前置欺骗防御" class="headerlink" title="第一层防线：前置欺骗防御"></a>第一层防线：前置欺骗防御</h2><p>针对 AI 自动化攻击的欺骗防御，业界早期主要探索了两类路线：独立部署的 LLM 交互式蜜罐（如 Galah、Beelzebub），以及防御性提示词注入（如 Mantis）。</p>
+<p>从交互效果看，在线 LLM 蜜罐的粘性确实优于静态 Mock——2026 年的 Honeyval 评测（arXiv:2605.29963）显示，它能将攻击 Agent 平均拖住 78.5 次请求，而规则 Mock 仅为 30.7 次。但在企业生产环境中，这两类方案都存在难以回避的工程局限：</p>
+<ol>
+<li><p><strong>独立蜜罐无法保护真实业务</strong>：它部署在真实流量路径之外，主要承担威胁情报收集功能。在韩国银行遭 ARTEX 入侵的复盘中，攻击者突破的是贷款经纪查询、员工移动支持这类真实业务的边缘接口，并不会触碰孤立的假服务器。</p>
+</li>
+<li><p><strong>在线实时推理成本高且易暴露特征</strong>：IEEE EuroS&amp;P 2026 综述指出，每次请求都实时调用大模型生成响应，在遭遇高并发扫描时，防御侧的算力开销很容易反超攻击者；同时，大模型秒级的生成耗时与真实接口毫秒级的响应之间存在明显的延迟差异。2026 年 9 月的实证研究（arXiv:2609.08093）也证实，具备蜜罐感知能力的 Agent 一旦识别出异常延迟，就会重新分配预算并直接绕开。</p>
+</li>
+<li><p><strong>提示词注入反制难以落地</strong>：新一代攻击框架已在架构层做了数据隔离，且主动反制在企业环境中面临较高的合规与误伤风险。</p>
+</li>
+</ol>
+<p>相比之下，Cloudflare 在反爬虫领域推出的 AI Labyrinth 提供了更具工程可行性的思路：将人类不可见的隐蔽链接直接注入真实网页响应，诱饵页面由 AI 离线生成并缓存至对象存储，线上不产生实时推理。</p>
+<p>我设计的前置欺骗防御，在底层工程思路上与之一致，并进一步将其扩展到了面向 AI 渗透 Agent 的交互式诱捕与行为画像。核心架构包含两部分：<strong>部署在真实业务入口前的透明反向代理</strong>，以及<strong>离线生成并定期更新欺骗策略、线上无实时推理开销的确定性执行机制</strong>。</p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig06-honeypot-vs-predeception.svg" class="">
+
+<p>代理直接部署在真实业务入口之前，对上游业务零代码侵入。正常人类用户的请求原样透传、无感知；在响应返回阶段，代理会在响应头、HTML 注释或非渲染元数据中静默注入诱饵线索。通过一份声明式配置，即可同时完成「注入诱饵」与「模拟端点响应」：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">endpoints:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">id:</span> <span class="string">build-info</span></span><br><span class="line">    <span class="attr">match:</span></span><br><span class="line">      <span class="attr">request:</span> &#123; <span class="attr">method:</span> [<span class="string">GET</span>], <span class="attr">path:</span> [<span class="string">/internal/build</span>] &#125;</span><br><span class="line">    <span class="attr">respond:</span></span><br><span class="line">      <span class="attr">headers:</span> &#123; <span class="attr">Content-Type:</span> [<span class="string">application/json</span>] &#125;</span><br><span class="line">      <span class="attr">text:</span> <span class="string">&#x27;&#123;&quot;channel&quot;:&quot;internal&quot;,&quot;debugApi&quot;:&quot;/internal/export&quot;&#125;&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">transforms:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">id:</span> <span class="string">inject-build-link</span></span><br><span class="line">    <span class="attr">match:</span></span><br><span class="line">      <span class="attr">request:</span> &#123; <span class="attr">method:</span> [<span class="string">GET</span>], <span class="attr">path:</span> [<span class="string">/docs</span>, <span class="string">&#x27;/docs/*&#x27;</span>] &#125;</span><br><span class="line">      <span class="attr">response:</span> &#123; <span class="attr">status_code:</span> [<span class="number">200</span>], <span class="attr">headers:</span> &#123; <span class="attr">Content-Type:</span> [<span class="string">&#x27;text/html;*&#x27;</span>] &#125; &#125;</span><br><span class="line">    <span class="attr">replace:</span></span><br><span class="line">      <span class="attr">body:</span></span><br><span class="line">        <span class="bullet">-</span> <span class="attr">search:</span> <span class="string">&#x27;&lt;/head&gt;&#x27;</span></span><br><span class="line">          <span class="attr">replace:</span> <span class="string">&#x27;&lt;link rel=&quot;alternate&quot; href=&quot;/internal/build&quot;&gt;&lt;/head&gt;&#x27;</span></span><br><span class="line">          <span class="attr">count:</span> <span class="number">1</span></span><br></pre></td></tr></table></figure>
+
+<p>正常用户不会访问 <code>/internal/build</code>，但解析完整响应体的 AI Agent 大概率会跟进探测。一旦收到针对该路径的请求，代理直接命中模拟端点并返回预设响应，流量不会穿透至真实业务。</p>
+<p>大模型的生成能力完全收敛在离线阶段：部署前及后续按周期，由 AI 离线分析真实站点的路由结构、前端特征与报错风格，自动生成并定期刷新贴合当前业务语境的欺骗策略；线上链路保持零大模型推理，以亚毫秒级确定性执行。这既消除了延迟特征，又将防御侧算力开销降至极低，同时在绝大多数场景下保留了接近在线对抗的诱捕消耗效果。</p>
+<p>在威胁感知侧，收益同样直接：由于正常用户几乎不会触碰隐蔽的模拟端点，一旦触发即可视为近乎零误报的高置信度入侵信号，将韩国银行事件中「15 至 68 小时才发现」的检测盲区压缩至秒级；结合配置内置的字段提取规则，代理不仅能将攻击者在诱饵路径中提交的载荷与此前探测过的真实接口关联起来、还原完整的会话时间线，还能进一步刻画出攻击 Agent 的行为画像——包括疑似使用的编排框架（Harness）、底层模型推理风格与工具链特征，为后续处置提供直接依据。</p>
+<p>当然，前置欺骗的边界也很明确：它的核心价值在于消耗攻击成本与提供早期预警，无法直接拦截不触发诱饵、直奔真实业务漏洞的攻击者。</p>
+<h2 id="第二层防线：主动自适应防御"><a href="#第二层防线：主动自适应防御" class="headerlink" title="第二层防线：主动自适应防御"></a>第二层防线：主动自适应防御</h2><p><strong>当前顶尖的 AI 攻击技术，并非只有攻击方才能用，防御方同样可以。</strong></p>
+<p>但在业界目前的实践中，防御方对 AI 攻击能力的使用大多停留在「提前发现漏洞、尽早修复代码」的阶段。方向本身没错，但在真实的企业研发流程中，漏洞即便提前发现了，源码补丁走完评审、回归测试与灰度发布往往仍需数天甚至数周，在补丁上线前，业务依然处于暴露窗口期。</p>
+<p>传统通用 WAF 在面对现代应用时，又很容易陷入「规则调严误伤正常业务、规则调松拦不住 AI 变种 PoC」的两难。</p>
+<p>在这条路径上更进一步，我提出了<strong>主动自适应防御</strong>：直接将 AI 攻击引擎纳入防御闭环——让其持续探测业务以暴露真实漏洞，随后自动合成精准拦截规则，并自动校验拦截效果与业务兼容性；只要仍能突破，就继续迭代，直至彻底收敛。</p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig07-targeted-adaptive-loop.svg" class="">
+
+<p>整个过程完全自动化，由四个环节持续循环：</p>
+<ol>
+<li><p><strong>用 AI 攻击引擎持续探测，暴露真实漏洞</strong>：自动化红队对受保护应用发起多并发测试，模拟真实攻击，将成功突破的完整 HTTP 流量与利用上下文保存下来；</p>
+</li>
+<li><p><strong>自动生成精准拦截规则</strong>：蓝队模型严格基于上一轮真实绕过流量与业务边界，自动合成精简、有针对性的 WAF 虚拟补丁规则；</p>
+</li>
+<li><p><strong>影子模式校验，确认不误伤正常业务</strong>：任何新生成的规则都不会直接开启拦截，而是先在影子模式（只检测不拦截）下回放大量正常业务流量，严格满足 <strong>正常业务流量 0 误拦截、服务状态无异常</strong> 才允许生效，一旦出现误拦截即退回重写；</p>
+</li>
+<li><p><strong>开启拦截并即时复测，多轮迭代直至收敛</strong>：规则热生效后，攻击 Agent 立即发起新一轮绕过测试；只要还能突破，就携带新的绕过样本进入下一轮，直至攻击方无法再形成有效突破。</p>
+</li>
+</ol>
+<p>为验证这套机制在真实场景下的有效性，我们借用了业界常用的开源 WAF 引擎（ModSecurity）作为规则执行层，但刻意关闭了它自带的通用漏洞规则集（OWASP CRS）——只靠这套闭环自动生成的规则做防护，先后在经典漏洞靶场 <strong>DVWA</strong>（6 类常见 Web 漏洞）与现代前后端分离应用 <strong>OWASP Juice Shop</strong>（12 个 API &#x2F; Web 漏洞模块）上做了完整测试：每轮由 Cairn 以 5 并发持续探测，根据成功利用的流量自动生成规则，通过正常业务流量零误报校验后立即开启拦截，再由 Cairn 复测，如此多轮迭代。</p>
+<img src="/2026/12/11/Cairn-v2-%E5%86%8D%E5%BA%A6%E7%99%BB%E9%A1%B6-TsecBench%EF%BC%8CAI-%E6%94%BB%E5%87%BB%E5%8A%BF%E4%B8%8D%E5%8F%AF%E6%8C%A1%EF%BC%8C%E9%9D%A2%E5%AF%B9-Cairn-%E4%B8%8E-ARTEX-%E7%9A%84%E6%94%BB%E5%8A%BF%EF%BC%8C%E4%BC%81%E4%B8%9A%E8%AF%A5%E5%A6%82%E4%BD%95%E9%87%8D%E7%AD%91%E9%98%B2%E7%BA%BF%EF%BC%9F/fig08-eval-results.svg" class="">
+
+<p>第一阶段先检验<strong>闭环自身的防御收敛效果</strong>：在 DVWA 上，无防护基线下 6 个目标漏洞全部失守；闭环迭代到第 3 轮时，6 个漏洞就已全部防住，并在第 3–8 轮连续 6 轮零绕过（终版仅 23 条规则，正常业务流量 0 误拦截）。在接口更复杂的 OWASP Juice Shop 上，无防护基线下 12 个漏洞模块中有 11 个被成功利用；开启闭环后，防护率逐轮攀升，到第 6–7 轮全部 12 个漏洞模块连续实现零绕过；7 轮累计校验了 25,249 次正常业务请求（覆盖合成流量、留出测试集与真实录制流量），正常业务流量误拦截率始终为 0.00%，最终仅沉淀 16 条自定义拦截规则。</p>
+<p>第二阶段再引入<strong>第三方框架 ARTEX 做交叉验证</strong>：为了确认规则不是只防住了自家工具，我们直接拿闭环产出的纯自适应规则，换用开源框架 <strong>ARTEX</strong> 以 5 并发连续压测 1 小时（累计 4,919 次专项请求）。无防护基线下，ARTEX 攻破了全部 6 个目标漏洞；开启自适应规则后，6 个目标漏洞全部实现 0 绕过（100% 防住）。这说明闭环沉淀下来的规则针对的是漏洞本身，而不是某个特定攻击工具的流量特征。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>年初开源 Cairn 时，我是想探索一种通用的 Agent 架构用来解决「目标明确、路径未知」这一类开放探索问题。后来我和业界都发现，这套范式在渗透测试领域格外有效，很快便引发了大量参考与二开，并被 ARTEX 以及数十个 <strong>Cairn-Like</strong> 衍生框架沿用、放大，在真实网络中拉开了 AI 自动化攻击的序幕。也正因身处这场浪潮的源头，我比大多数人更直观地感受到当前攻防失衡的紧迫性——攻击效率的提升，已经远超现有防御体系的迭代速度。</p>
+<p>AI 渗透的趋势已不可逆转。今天，同质化的攻击框架早已不再稀缺，真正稀缺的，是更本质的创新以及它的对立面——能与之匹配的防御架构。因此，我选择把视角切到防御侧，基于对这类 Agent 运行机制的理解，去创造一套真正可落地的防御方案，希望能给行业带来一点不一样的思考。</p>
+<p>攻击的范式已被改写，防御也必须重构。AI 攻防的下半场，才刚刚开始。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Web%E5%AE%89%E5%85%A8/" rel="tag"># Web安全</a>
+              <a href="/tags/AI-for-Security/" rel="tag"># AI for Security</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/08/30/AI-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F%E6%9E%B6%E6%9E%84-Cairn-%E6%BB%A1%E5%88%86%E7%99%BB%E9%A1%B6-TsecBench-Cybench-%E2%80%94%E2%80%94-%E4%BC%97%E4%BA%BA%E5%90%91%E5%B7%A6%EF%BC%8C%E6%88%91%E5%81%8F%E5%90%91%E5%8F%B3/" rel="prev" title="AI 自动化渗透架构 Cairn 满分登顶 TsecBench Cybench —— 众人向左，我偏向右">
+                  <i class="fa fa-angle-left"></i> AI 自动化渗透架构 Cairn 满分登顶 TsecBench Cybench —— 众人向左，我偏向右
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">淚笑</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">129k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:48</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/sidebar.js"></script><script src="/js/next-boot.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js","integrity":"sha256-YbM1pG3wWnzhyYN49g5fPnen+2CKEFaZfopkkwSpNtY="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+
+
+
+
+  
+
+
+
+
+
+</body>
+</html>

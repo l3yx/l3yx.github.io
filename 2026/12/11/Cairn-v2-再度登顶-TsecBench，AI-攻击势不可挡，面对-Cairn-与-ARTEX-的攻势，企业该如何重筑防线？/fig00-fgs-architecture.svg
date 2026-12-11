@@ -1,0 +1,107 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="580" viewBox="0 0 1380 580" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B45309"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1380" height="580" fill="#FFFFFF"/>
+
+  <text x="52" y="50" font-size="24" font-weight="700" fill="#0F172A">Cairn-Like 共享图搜索架构：FGS（Fact–Goal–Step）</text>
+  <text x="52" y="80" font-size="15" fill="#475569">摒弃固定流水线与 Agent 间直接对话，单规划器与多并发同构执行器围绕只追加探索图间接协同</text>
+
+  <!-- Left: Decide Planner -->
+  <rect x="52" y="130" width="256" height="328" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <rect x="74" y="152" width="104" height="28" rx="6" fill="#0F766E"/>
+  <text x="126" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">单规划节点</text>
+  <text x="74" y="210" font-size="20" font-weight="700" fill="#0F172A">Decide（决策）</text>
+  <text x="74" y="246" font-size="14.5" fill="#334155">• 读取当前共享探索图</text>
+  <text x="74" y="274" font-size="14.5" fill="#334155">• 判断 Goal 是否达成</text>
+  <text x="74" y="302" font-size="14.5" fill="#334155">• 基于 Fact 派生新 Step</text>
+  <text x="74" y="330" font-size="14.5" fill="#334155">• 决定剪枝或终止探索</text>
+  <rect x="74" y="366" width="212" height="64" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="180" y="392" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59">停机判据</text>
+  <text x="180" y="415" text-anchor="middle" font-size="13" fill="#475569">存在路径满足 Goal 即终止</text>
+
+  <!-- Center: True FGS DAG (Fact=Node, Step=Edge, dashed -> Goal) -->
+  <rect x="404" y="110" width="540" height="368" rx="16" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="674" y="144" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">共享黑板：只追加的 FGS 状态图</text>
+  
+
+  <!-- Fact 0 (Origin) -->
+  <rect x="428" y="266" width="112" height="54" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="484" y="290" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">Fact 0</text>
+  <text x="484" y="309" text-anchor="middle" font-size="12" fill="#475569">初始入口信息</text>
+
+  <!-- Step 1 edge -> Fact 1 -->
+  <path d="M 540 278 L 614 232" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="568" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Step 1</text>
+
+  <!-- Step 2 edge -> Fact 2 -->
+  <path d="M 540 308 L 614 352" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="568" y="348" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Step 2</text>
+
+  <!-- Fact 1 -->
+  <rect x="622" y="198" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="680" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">Fact 1</text>
+  <text x="680" y="241" text-anchor="middle" font-size="12" fill="#475569">暴露接口/线索</text>
+
+  <!-- Fact 2 -->
+  <rect x="622" y="330" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="680" y="354" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">Fact 2</text>
+  <text x="680" y="373" text-anchor="middle" font-size="12" fill="#475569">另一分支证据</text>
+
+  <!-- Step 3 edge -> Fact 3 -->
+  <path d="M 738 225 L 800 225" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="769" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Step 3</text>
+
+  <!-- Fact 3 -->
+  <rect x="808" y="198" width="116" height="54" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="866" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115E59">Fact 3</text>
+  <text x="866" y="241" text-anchor="middle" font-size="12" fill="#0F766E">漏洞利用成功</text>
+
+  <!-- Dashed edge Fact 3 -> Goal -->
+  <path d="M 866 252 L 866 320" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-teal)"/>
+  <text x="898" y="292" font-size="12.5" font-weight="700" fill="#0F766E">满足</text>
+
+  <!-- Goal Node -->
+  <rect x="800" y="328" width="128" height="56" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="864" y="353" text-anchor="middle" font-size="15.5" font-weight="700" fill="#92400E">Goal 达成</text>
+  <text x="864" y="373" text-anchor="middle" font-size="12" fill="#78350F">Flag / 目标权限</text>
+
+  <rect x="428" y="410" width="492" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="674" y="437" text-anchor="middle" font-size="13.5" fill="#334155">间接协同：Worker 之间互不通信，只通过读写共享图同步状态</text>
+
+  <!-- Right: Homogeneous Execute Workers -->
+  <rect x="1038" y="130" width="290" height="328" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <rect x="1060" y="152" width="128" height="28" rx="6" fill="#B45309"/>
+  <text x="1124" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">多并发同构执行</text>
+  <text x="1060" y="210" font-size="20" font-weight="700" fill="#0F172A">Execute Workers</text>
+
+  <!-- Detailed Worker #1 -->
+  <rect x="1060" y="232" width="246" height="86" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <text x="1076" y="258" font-size="14.5" font-weight="700" fill="#0F172A">Worker #1（无固定角色）</text>
+  <text x="1076" y="282" font-size="13" fill="#334155">认领待执行 Step → 探测目标</text>
+  <text x="1076" y="303" font-size="13" fill="#334155">→ 将结果摘要回写为新 Fact</text>
+
+  <!-- Concise Homogeneous Workers #2 & #N -->
+  <rect x="1060" y="334" width="246" height="44" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="1183" y="361" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Worker #2（同构并发实例）</text>
+
+  <rect x="1060" y="392" width="246" height="44" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="1183" y="419" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Worker #N（同构并发实例）</text>
+
+  <!-- Connectors -->
+  <path d="M 404 235 L 316 235" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <text x="358" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">读取全图</text>
+
+  <path d="M 308 355 L 396 355" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <text x="352" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">派生 Step</text>
+
+  <path d="M 944 235 L 1030 235" fill="none" stroke="#B45309" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="988" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">认领 Step</text>
+
+  <path d="M 1038 355 L 952 355" fill="none" stroke="#B45309" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="994" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">回写 Fact</text>
+
+  <text x="52" y="538" font-size="15" font-weight="600" fill="#334155">FGS 共享图让多 Agent 具备了动态分支与并发搜索能力，但也埋下了认知膨胀、摘要失真与覆盖探索冲突三处瓶颈。</text>
+</svg>

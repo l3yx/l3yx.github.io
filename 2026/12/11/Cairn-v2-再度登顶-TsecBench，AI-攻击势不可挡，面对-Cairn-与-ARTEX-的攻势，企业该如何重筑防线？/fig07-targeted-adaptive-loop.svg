@@ -1,0 +1,60 @@
+<svg font-family="Noto Sans SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif" width="1380" height="560" viewBox="0 0 1380 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F172A"/></marker>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#B45309"/></marker>
+  </defs>
+  <rect width="1380" height="560" fill="#FFFFFF"/>
+
+  <text x="64" y="48" font-size="19" font-weight="700" fill="#92400E">传统通用 WAF 的两难</text>
+  <rect x="64" y="70" width="330" height="92" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="229" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">全站静态通用规则集</text>
+  <text x="229" y="138" text-anchor="middle" font-size="14.5" fill="#475569">试图用一套通用特征拦住所有漏洞</text>
+
+  <path d="M 394 116 L 456 116 L 456 90 L 516 90" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#m-amber)"/>
+  <path d="M 394 116 L 456 116 L 456 142 L 516 142" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#m-amber)"/>
+
+  <rect x="526" y="68" width="390" height="42" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="721" y="95" text-anchor="middle" font-size="15.5" font-weight="600" fill="#92400E">规则调严 → 误伤现代 API 与复杂正常业务</text>
+
+  <rect x="526" y="122" width="390" height="42" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="721" y="149" text-anchor="middle" font-size="15.5" font-weight="600" fill="#92400E">规则调松 → 拦不住 AI 构造的变种 PoC</text>
+
+  <text x="954" y="106" font-size="15" fill="#475569">缺少对具体业务与真实漏洞的感知，</text>
+  <text x="954" y="134" font-size="15" fill="#475569">很容易陷入误报与漏防的拉锯。</text>
+
+  <line x1="64" y1="196" x2="1316" y2="196" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="8 6"/>
+
+  <text x="64" y="242" font-size="20" font-weight="700" fill="#115E59">主动自适应防御：用 AI 攻击引擎驱动防御规则持续自演化</text>
+
+  <rect x="64" y="308" width="268" height="120" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+  <text x="198" y="346" text-anchor="middle" font-size="17.5" font-weight="700" fill="#92400E">1. AI 主动持续探测</text>
+  <text x="198" y="378" text-anchor="middle" font-size="14.5" fill="#334155">用 Cairn 模拟真实攻击</text>
+  <text x="198" y="404" text-anchor="middle" font-size="14.5" fill="#334155">保存突破流量与上下文</text>
+
+  <rect x="394" y="308" width="276" height="120" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="532" y="346" text-anchor="middle" font-size="17.5" font-weight="700" fill="#115E59">2. 自动生成拦截规则</text>
+  <text x="532" y="378" text-anchor="middle" font-size="14.5" fill="#334155">基于真实绕过样本</text>
+  <text x="532" y="404" text-anchor="middle" font-size="14.5" fill="#334155">自动合成精简虚拟补丁</text>
+
+  <rect x="732" y="308" width="290" height="120" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="877" y="346" text-anchor="middle" font-size="17.5" font-weight="700" fill="#115E59">3. 影子模式校验零误拦</text>
+  <text x="877" y="378" text-anchor="middle" font-size="14.5" fill="#334155">只检测不拦截 · 回放正常流量</text>
+  <text x="877" y="404" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F766E">正常业务 0 误拦截 · 服务无异常</text>
+
+  <rect x="1084" y="308" width="232" height="120" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <text x="1200" y="346" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">4. 开启拦截并复测</text>
+  <text x="1200" y="378" text-anchor="middle" font-size="14.5" fill="#334155">规则热生效拦截</text>
+  <text x="1200" y="404" text-anchor="middle" font-size="14.5" fill="#334155">立即由红队检验效果</text>
+
+  <line x1="332" y1="368" x2="384" y2="368" stroke="#0F172A" stroke-width="2.2" marker-end="url(#m-dark)"/>
+  <line x1="670" y1="368" x2="722" y2="368" stroke="#0F766E" stroke-width="2.2" marker-end="url(#m-teal)"/>
+  <line x1="1022" y1="368" x2="1074" y2="368" stroke="#0F766E" stroke-width="2.2" marker-end="url(#m-teal)"/>
+
+  <path d="M 877 308 L 877 272 L 532 272 L 532 298" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-amber)"/>
+  <text x="704" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">一旦出现误拦截，立即退回重写</text>
+
+  <path d="M 1200 428 L 1200 498 L 198 498 L 198 438" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#m-teal)"/>
+  <rect x="488" y="480" width="424" height="34" fill="#FFFFFF"/>
+  <text x="700" y="503" text-anchor="middle" font-size="15" font-weight="700" fill="#115E59">如仍能突破，携带新样本进入下一轮，直至彻底收敛</text>
+</svg>
